@@ -1,0 +1,55 @@
+name: Build APK Kasir Kampus UMKM
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Kode Proyek
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Terima Lisensi Android SDK
+        run: |
+          if [ -n "$ANDROID_HOME" ] && [ -f "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          fi
+
+      - name: Install Dependensi Capacitor
+        run: npm install
+
+      - name: Buat & Sinkronkan Proyek Android
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Beri Izin Eksekusi Gradlew
+        run: chmod +x android/gradlew
+
+      - name: Build File APK (Siap Instal)
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Upload File APK Hasil Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kasir-Kampus-UMKM-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
