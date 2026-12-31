@@ -1,0 +1,17 @@
+{
+  "name": "kasir-kampus-umkm",
+  "version": "1.0.0",
+  "description": "Aplikasi Kasir Offline untuk Toko Kecil & UMKM Sekitar Kampus",
+  "private": true,
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.1",
+    "@capacitor/core": "^7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.1"
+  }
+}

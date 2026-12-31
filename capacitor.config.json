@@ -1,0 +1,11 @@
+{
+  "appId": "com.umkm.kasirkampus",
+  "appName": "Kasir Kampus UMKM",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
