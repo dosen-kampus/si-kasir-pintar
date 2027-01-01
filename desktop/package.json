@@ -1,0 +1,44 @@
+{
+  "name": "si-kasir-pintar-desktop",
+  "version": "1.0.0",
+  "description": "Aplikasi Kasir UMKM Offline - Si Kasir Pintar",
+  "author": "Si Kasir Pintar",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.umkm.sikasirpintar",
+    "productName": "Si Kasir Pintar",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "www/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Si Kasir Pintar",
+      "artifactName": "Si-Kasir-Pintar-Setup-${version}.exe"
+    }
+  }
+}
