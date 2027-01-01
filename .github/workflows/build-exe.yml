@@ -1,0 +1,44 @@
+name: Build Installer Windows Si Kasir Pintar
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'www/**'
+      - 'desktop/**'
+      - '.github/workflows/build-exe.yml'
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Ambil kode repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Salin folder www ke desktop
+        run: |
+          if (Test-Path desktop/www) { Remove-Item -Recurse -Force desktop/www }
+          Copy-Item -Path www -Destination desktop/www -Recurse
+
+      - name: Install dependensi Electron
+        working-directory: desktop
+        run: npm install
+
+      - name: Build Installer Windows (.exe)
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npm run build
+
+      - name: Upload Installer EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Si-Kasir-Pintar-Windows-EXE
+          path: desktop/dist/*.exe
