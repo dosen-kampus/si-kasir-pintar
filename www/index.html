@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
-  <title>Kasir Kampus UMKM</title>
+  <title>Si Kasir Pintar</title>
   <style>
     :root {
       --primary: #0f766e;
@@ -567,6 +567,7 @@
     }
 
     @media print {
+      @page { margin: 0; }
       body * { visibility: hidden; }
       #receiptPrintArea, #receiptPrintArea * { visibility: visible; }
       #receiptPrintArea {
@@ -575,7 +576,7 @@
         left: 0;
         width: 58mm;
         border: none;
-        padding: 4px;
+        padding: 12px;
         font-size: 11px;
       }
     }
@@ -586,7 +587,7 @@
   <!-- Top Bar -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-title" id="headerStoreName">Kasir Kampus UMKM</div>
+      <div class="brand-title" id="headerStoreName">Si Kasir Pintar</div>
       <div class="brand-sub" id="headerStoreAddr">Offline POS - HP &amp; Laptop</div>
     </div>
     <nav class="desktop-nav">
@@ -938,7 +939,7 @@
 
     const DEFAULT_DATA = {
       settings: {
-        storeName: 'Kedai & ATK Kampus',
+        storeName: 'Si Kasir Pintar',
         storeAddr: 'Depan Gerbang Kampus - Buka 07.00-21.00',
         storeFooter: 'Terima kasih! Semangat kuliahnya!'
       },
@@ -1026,7 +1027,7 @@
     }
 
     function updateHeaderBrand() {
-      document.getElementById('headerStoreName').textContent = state.settings.storeName || 'Kasir Kampus UMKM';
+      document.getElementById('headerStoreName').textContent = state.settings.storeName || 'Si Kasir Pintar';
       document.getElementById('headerStoreAddr').textContent = state.settings.storeAddr || 'Offline POS - HP & Laptop';
     }
 
@@ -1293,7 +1294,7 @@
 
       const line = '--------------------------------';
       let lines = [
-        (s.storeName || 'Kasir Kampus UMKM').toUpperCase(),
+        (s.storeName || 'Si Kasir Pintar').toUpperCase(),
         s.storeAddr || '',
         line,
         `No  : ${tx.id}`,
@@ -1637,7 +1638,7 @@
     }
 
     function saveStoreSettings() {
-      state.settings.storeName = document.getElementById('setStoreName').value.trim() || 'Kasir Kampus UMKM';
+      state.settings.storeName = document.getElementById('setStoreName').value.trim() || 'Si Kasir Pintar';
       state.settings.storeAddr = document.getElementById('setStoreAddr').value.trim();
       state.settings.storeFooter = document.getElementById('setStoreFooter').value.trim();
       saveState();
